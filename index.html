@@ -18,55 +18,11 @@
     <ul id="nameList"></ul>
 </div>
 
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 <script>
-    showNames();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDO_7jythf_hb-RnGXqJDJ-zJsfc48HhYs",
-  authDomain: "cloudcomp-ef55d.firebaseapp.com",
-  projectId: "cloudcomp-ef55d",
-  appId: "1:123447656511:web:64e9c576f1d5210623b88a"
-};
-
-// 1. Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-// 2. Initialize Firestore (THIS is the link)
-const db = getFirestore(app);
-
-// 3. Write data to Firestore
-async function saveName() {
-  const name = document.getElementById("nameInput").value;
-  if (!name) return;
-
-  await addDoc(collection(db, "names"), {
-    name: name,
-    createdAt: Date.now()
-  });
-
-  alert("Saved to Firestore");
-}
-
-// 4. Read data from Firestore
-async function loadNames() {
-  const snapshot = await getDocs(collection(db, "names"));
-  snapshot.forEach(doc => {
-    console.log(doc.data());
-  });
-}
-
-window.saveName = saveName;
-window.onload = loadNames;
+    document.addEventListener("DOMContentLoaded", function() {
+        showNames();
+    });
 </script>
 
 </body>
